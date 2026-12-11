@@ -1,0 +1,39 @@
+﻿<Window x:Class="StudentProfileApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StudentProfileApp"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" MinWidth="400" MinHeight="300">
+    <Grid>
+        <Border x:Name="brdLoginCard" Margin="100"   MaxWidth="420" >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width ="Auto" ></ColumnDefinition>
+                    <ColumnDefinition Width ="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height ="Auto"></RowDefinition>
+                    <RowDefinition Height ="Auto"></RowDefinition>
+                    <RowDefinition Height ="Auto"></RowDefinition>
+                    <RowDefinition Height ="Auto"></RowDefinition>
+                    <RowDefinition Height ="Auto"></RowDefinition>
+                    <RowDefinition Height ="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Student Portal Login" FontSize="22" HorizontalAlignment="Center"></TextBlock>
+                <Label Grid.Row="1" Content="Username"></Label>
+                <TextBox x:Name="txtUsername" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2"  ></TextBox>
+                <Label Grid.Row="2" Content="Password"></Label>
+                <PasswordBox x:Name="pwdPassword" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Password ="" ></PasswordBox>
+                <Label Grid.Row="3" Content="CheckBox"></Label>
+                <CheckBox x:Name="chkRememberMe" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" ></CheckBox>
+                <Button Content="login" x:Name="btnLogin" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Right"></Button>
+                <Label Grid.Row="5" Content="Status"></Label>
+                <TextBlock x:Name="tbLoginStatus" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"></TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+
+   
+</Window>
