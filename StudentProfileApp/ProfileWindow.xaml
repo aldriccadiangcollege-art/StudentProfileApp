@@ -7,24 +7,64 @@
         mc:Ignorable="d"
         Title="ProfileWindow" Height="450" Width="800" MinWidth="600" MinHeight="400">
     <DockPanel>
-            
-            <Menu DockPanel.Dock="Top" >
-            <TextBlock x:Name="tbWelcome" Text ="welcome"></TextBlock>
-            <Button x:Name="btnLogout" Content ="Logout"></Button>
-        </Menu>
 
-        <StatusBar DockPanel.Dock=" Bottom">
-            <TextBlock x:Name="tbStatus" Text ="Status"></TextBlock>
+        <Border x:Name="brdHeader" DockPanel.Dock="Top" Background="#FF2D3E50" Padding="12,8">
+            <DockPanel>
+                <Button x:Name="btnLogout" DockPanel.Dock="Right"
+                        Content="Logout" Padding="12,4" Click="btnLogout_Click"/>
+                <TextBlock x:Name="tbWelcome" Text="Welcome"
+                           Foreground="White" FontSize="16" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock x:Name="tbStatus" Text="Status"/>
         </StatusBar>
 
-        <Grid x:Name="grdDetails">
+        <!-- Wrapper: photo on the left, details on the right -->
+        <Grid x:Name="grdContent">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width ="Auto" ></ColumnDefinition>
-                <ColumnDefinition Width ="*"></ColumnDefinition>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height ="Auto"></RowDefinition>
-            </Grid.RowDefinitions>
+
+            <Border x:Name="brdPhoto" Grid.Column="0" VerticalAlignment="Top"
+                    Padding="16"
+                    BorderBrush="#FFCCCCCC" BorderThickness="1" CornerRadius="8"
+                    Background="#FFF7F7F7">
+                <Grid>
+                    <Ellipse Width="120" Height="120" Fill="#FF2D3E50"/>
+                    <TextBlock x:Name="tbInitials" Text="AJAC"
+                               Foreground="White" FontSize="40" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Grid x:Name="grdDetails" Grid.Column="1" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Student No.:" FontWeight="Bold"/>
+                <TextBlock x:Name="tbStudentNo" Grid.Row="0" Grid.Column="1" Text="2026-00000"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Course:" FontWeight="Bold"/>
+                <TextBlock x:Name="tbCourse" Grid.Row="1" Grid.Column="1" Text="Your course"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Year Level:" FontWeight="Bold"/>
+                <TextBlock x:Name="tbYearLevel" Grid.Row="2" Grid.Column="1" Text="Your year"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Email:" FontWeight="Bold"/>
+                <TextBlock x:Name="tbEmail" Grid.Row="3" Grid.Column="1" Text="you@example.com"
+                           TextTrimming="CharacterEllipsis"/>
+            </Grid>
         </Grid>
 
     </DockPanel>

@@ -7,33 +7,45 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800" MinWidth="400" MinHeight="300">
     <Grid>
-        <Border x:Name="brdLoginCard" Margin="100"   MaxWidth="420" >
+        <Border x:Name="brdLoginCard" HorizontalAlignment="Center" VerticalAlignment="Center"
+        Padding="24" MaxWidth="420"
+        BorderBrush="#FFCCCCCC" BorderThickness="1" CornerRadius="10" Background="White">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width ="Auto" ></ColumnDefinition>
-                    <ColumnDefinition Width ="*"></ColumnDefinition>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height ="Auto"></RowDefinition>
-                    <RowDefinition Height ="Auto"></RowDefinition>
-                    <RowDefinition Height ="Auto"></RowDefinition>
-                    <RowDefinition Height ="Auto"></RowDefinition>
-                    <RowDefinition Height ="Auto"></RowDefinition>
-                    <RowDefinition Height ="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Student Portal Login" FontSize="22" HorizontalAlignment="Center"></TextBlock>
-                <Label Grid.Row="1" Content="Username"></Label>
-                <TextBox x:Name="txtUsername" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2"  ></TextBox>
-                <Label Grid.Row="2" Content="Password"></Label>
-                <PasswordBox x:Name="pwdPassword" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Password ="" ></PasswordBox>
-                <Label Grid.Row="3" Content="CheckBox"></Label>
-                <CheckBox x:Name="chkRememberMe" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" ></CheckBox>
-                <Button Content="login" x:Name="btnLogin" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Right"></Button>
-                <Label Grid.Row="5" Content="Status"></Label>
-                <TextBlock x:Name="tbLoginStatus" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"></TextBlock>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                           Text="Student Portal Login" FontSize="22" HorizontalAlignment="Center"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="Username"/>
+                <TextBox x:Name="txtUsername" Grid.Row="1" Grid.Column="1"
+                         TextChanged="txtUsername_TextChanged"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Content="Password"/>
+                <PasswordBox x:Name="pwdPassword" Grid.Row="2" Grid.Column="1"
+                    PasswordChanged="pwdPassword_PasswordChanged"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Content="Remember Me"/>
+                <CheckBox x:Name="chkRememberMe" Grid.Row="3" Grid.Column="1"
+                 Content="Remember me" VerticalAlignment="Center"/>
+
+                <Button x:Name="btnLogin" Grid.Row="4" Grid.Column="1" Content="Login"
+                        HorizontalAlignment="Right" IsEnabled="False" IsDefault="True"
+                        Click="btnLogin_Click"/>
+
+                <Label Grid.Row="5" Grid.Column="0" Content="Status"/>
+                <TextBlock x:Name="tbLoginStatus" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center"/>
             </Grid>
         </Border>
     </Grid>
-
-   
 </Window>
